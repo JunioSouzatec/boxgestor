@@ -1,0 +1,33 @@
+# EXEMPLO — NÃO ATIVO. Proposta de integração futura ao GitHub Actions.
+# Copiar para .github/workflows/somente após autorização explícita.
+#
+# name: whatsapp-regression-gate
+# on:
+#   pull_request:
+#     paths:
+#       - 'src/services/comunicacao/whatsapp.service.ts'
+#       - 'src/lib/plataforma.ts'
+#       - 'src/pages/public/PortalClientePublicoPage.tsx'
+#       - 'src/services/index.ts'
+#       - 'scripts/test-whatsapp-url.mjs'
+#       - 'scripts/release-gate-whatsapp.mjs'
+#   workflow_dispatch:
+# jobs:
+#   gate:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - uses: actions/checkout@v4
+#       - uses: actions/setup-node@v4
+#         with:
+#           node-version: '24'
+#           cache: npm
+#       - run: npm ci
+#       - run: node scripts/test-whatsapp-url.mjs
+#       - run: npx tsc -b --pretty false
+#       - run: npm run build
+#         env:
+#           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL_HOMOLOG_OR_PROD }}
+#           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+#           VITE_CRAFT_AUTH: supabase
+#           VITE_CRAFT_PERSISTENCE: hybrid
+#       - run: node scripts/release-gate-whatsapp.mjs --dist dist --supabase-ref ${{ vars.SUPABASE_REF }}
